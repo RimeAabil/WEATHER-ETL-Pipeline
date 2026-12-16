@@ -1,6 +1,6 @@
 # 🌦️ End-to-End Weather ETL & Analytics Pipeline
 
-## 📖 Table of Contents
+##  Table of Contents
 - [Overview](#overview)
 - [Key Features](#key-features)
 - [Architecture](#architecture)
@@ -24,7 +24,7 @@
 
 ---
 
-## 📖 Overview
+##  Overview
 
 This project represents a production-ready, end-to-end Data Engineering solution that automates the complete lifecycle of weather data analytics. From ingestion through transformation to visualization, this pipeline demonstrates modern data engineering best practices using industry-standard tools.
 
@@ -54,7 +54,7 @@ This project demonstrates mastery of:
 
 ---
 
-## 🎯 Key Features
+##  Key Features
 
 ### Automated Data Collection
 - **Scheduled Ingestion**: Configurable intervals (hourly, daily, or custom) for data collection
@@ -88,7 +88,7 @@ This project demonstrates mastery of:
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ### High-Level Architecture Diagram
 
@@ -100,30 +100,30 @@ This project demonstrates mastery of:
 ```mermaid
 graph TB
     %% Data Source
-    API[("☁️ WeatherStack API<br/><small>External Data Source</small>")]
+    API[(" WeatherStack API<br/><small>External Data Source</small>")]
     
     %% Ingestion Layer
-    Python["🐍 Python Ingestion Script<br/><small>Data Collection & Loading</small>"]
+    Python[" Python Ingestion Script<br/><small>Data Collection & Loading</small>"]
     
     %% Storage Layers
-    Raw[("📦 PostgreSQL<br/>Raw Schema<br/><small>Staging Data</small>")]
-    Analytics[("📊 PostgreSQL<br/>Analytics Schema<br/><small>Transformed Data</small>")]
+    Raw[(" PostgreSQL<br/>Raw Schema<br/><small>Staging Data</small>")]
+    Analytics[("PostgreSQL<br/>Analytics Schema<br/><small>Transformed Data</small>")]
     
     %% Transformation
-    DBT["⚙️ dbt Transformation<br/><small>Data Modeling & Quality</small>"]
+    DBT[" dbt Transformation<br/><small>Data Modeling & Quality</small>"]
     
     %% Visualization
-    Superset["📈 Apache Superset<br/><small>Dashboards & Analytics</small>"]
+    Superset[" Apache Superset<br/><small>Dashboards & Analytics</small>"]
     
     %% Orchestration
-    Airflow["🔄 Apache Airflow<br/><small>Workflow Orchestration</small>"]
+    Airflow[" Apache Airflow<br/><small>Workflow Orchestration</small>"]
     
     %% Process Explanations
-    Step1["📥 STEP 1: EXTRACT<br/>Fetch current weather data<br/>via HTTP requests"]
-    Step2["💾 STEP 2: LOAD<br/>Store raw JSON/data as-is<br/>with timestamps"]
-    Step3["🔄 STEP 3: TRANSFORM<br/>Clean, aggregate & model<br/>Apply business logic"]
-    Step4["📊 STEP 4: ANALYZE<br/>Create charts & dashboards<br/>Monitor weather trends"]
-    Step5["⏰ ORCHESTRATION<br/>Schedule daily runs<br/>Handle failures & alerts"]
+    Step1[" STEP 1: EXTRACT<br/>Fetch current weather data<br/>via HTTP requests"]
+    Step2["STEP 2: LOAD<br/>Store raw JSON/data as-is<br/>with timestamps"]
+    Step3[" STEP 3: TRANSFORM<br/>Clean, aggregate & model<br/>Apply business logic"]
+    Step4["STEP 4: ANALYZE<br/>Create charts & dashboards<br/>Monitor weather trends"]
+    Step5[" ORCHESTRATION<br/>Schedule daily runs<br/>Handle failures & alerts"]
     
     %% Data Flow
     API -->|REST API Call| Python
@@ -175,7 +175,7 @@ This approach offers several advantages:
 
 ---
 
-## 🛠️ Detailed Tech Stack
+##  Detailed Tech Stack
 
 ### Core Components
 
@@ -210,7 +210,7 @@ This approach offers several advantages:
 
 ---
 
-## 📋 Prerequisites
+##  Prerequisites
 
 ### System Requirements
 
@@ -269,7 +269,7 @@ This approach offers several advantages:
 
 ---
 
-## 🚀 Installation & Setup
+##  Installation & Setup
 
 ### Step 1: Clone the Repository
 
@@ -500,66 +500,66 @@ docker exec -it postgres psql -U weather_admin -d weather_db
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 Understanding the project structure helps with navigation and customization.
 
 ```
 WEATHER-ETL-Pipeline/
 │
-├── 📄 docker-compose.yml          # Orchestrates all Docker containers
-├── 📄 .env                        # Environment variables (not in Git)
-├── 📄 .env.example                # Template for .env
-├── 📄 .gitignore                  # Files to exclude from Git
-├── 📄 README.md                   # This file
-├── 📄 LICENSE                     # Project license
+├──  docker-compose.yml          # Orchestrates all Docker containers
+├──  .env                        # Environment variables (not in Git)
+├──  .env.example                # Template for .env
+├──  .gitignore                  # Files to exclude from Git
+├──  README.md                   # This file
+├──  LICENSE                     # Project license
 │
-├── 📂 airflow/                    # Apache Airflow configuration
-│   ├── 📂 dags/                   # DAG definitions
-│   │   ├── 📄 orchestrator.py     # Main pipeline DAG
-│   │   └── 📄 __init__.py
-│   ├── 📂 logs/                   # Airflow execution logs
-│   ├── 📂 plugins/                # Custom Airflow plugins
-│   └── 📄 airflow.cfg             # Airflow configuration
+├──  airflow/                    # Apache Airflow configuration
+│   ├──  dags/                   # DAG definitions
+│   │   ├──  orchestrator.py     # Main pipeline DAG
+│   │   └──  __init__.py
+│   ├──  logs/                   # Airflow execution logs
+│   ├──  plugins/                # Custom Airflow plugins
+│   └──  airflow.cfg             # Airflow configuration
 │
-├── 📂 api-request/                # Data ingestion scripts
-│   ├── 📄 api.py                  # API client for WeatherStack
-│   ├── 📄 insert_record.py        # Database insertion logic
-│   ├── 📄 config.py               # Configuration management
-│   └── 📄 requirements.txt        # Python dependencies
+├──  api-request/                # Data ingestion scripts
+│   ├──  api.py                  # API client for WeatherStack
+│   ├──  insert_record.py        # Database insertion logic
+│   ├──  config.py               # Configuration management
+│   └──  requirements.txt        # Python dependencies
 │
-├── 📂 dbt/                        # dbt transformation project
-│   ├── 📂 weather_project/        # Main dbt project
-│   │   ├── 📂 models/             # SQL transformation models
-│   │   │   ├── 📂 staging/        # Staging models (clean raw data)
-│   │   │   │   └── 📄 stg_weather.sql
-│   │   │   ├── 📂 marts/          # Business logic models
-│   │   │   │   ├── 📄 daily_weather_summary.sql
-│   │   │   │   └── 📄 weather_report.sql
-│   │   │   └── 📄 schema.yml     # Model documentation & tests
-│   │   ├── 📂 tests/              # Custom dbt tests
-│   │   ├── 📂 macros/             # Reusable SQL functions
-│   │   ├── 📄 dbt_project.yml     # dbt project configuration
-│   │   └── 📄 profiles.yml        # Database connection profiles
-│   └── 📄 requirements.txt        # dbt dependencies
+├──  dbt/                        # dbt transformation project
+│   ├──  weather_project/        # Main dbt project
+│   │   ├──  models/             # SQL transformation models
+│   │   │   ├──  staging/        # Staging models (clean raw data)
+│   │   │   │   └──  stg_weather.sql
+│   │   │   ├──  marts/          # Business logic models
+│   │   │   │   ├──  daily_weather_summary.sql
+│   │   │   │   └──  weather_report.sql
+│   │   │   └──  schema.yml     # Model documentation & tests
+│   │   ├──  tests/              # Custom dbt tests
+│   │   ├──  macros/             # Reusable SQL functions
+│   │   ├──  dbt_project.yml     # dbt project configuration
+│   │   └──  profiles.yml        # Database connection profiles
+│   └──  requirements.txt        # dbt dependencies
 │
-├── 📂 postgres/                   # PostgreSQL initialization
-│   ├── 📄 init.sql                # Schema and table creation
-│   └── 📂 data/                   # Database volume (not in Git)
+├──  postgres/                   # PostgreSQL initialization
+│   ├──  init.sql                # Schema and table creation
+│   └──  data/                   # Database volume (not in Git)
 │
-├── 📂 docker/                     # Docker-related configurations
-│   ├── 📂 airflow/                # Airflow Dockerfile
-│   ├── 📂 dbt/                    # dbt Dockerfile
-│   ├── 📂 superset/               # Superset configuration
-│   │   ├── 📄 superset_config.py  # Superset settings
-│   │   └── 📄 docker-bootstrap.sh # Initialization script
-│   └── 📂 postgres/               # PostgreSQL Dockerfile
+├──  docker/                     # Docker-related configurations
+│   ├──  airflow/                # Airflow Dockerfile
+│   ├──  dbt/                    # dbt Dockerfile
+│   ├──  superset/               # Superset configuration
+│   │   ├──  superset_config.py  # Superset settings
+│   │   └──  docker-bootstrap.sh # Initialization script
+│   └──  postgres/               # PostgreSQL Dockerfile
 │
-├── 📂 assets/                     # Documentation assets
-│   └── 📄 weather-pipeline-architecture.jpg
+├──  assets/                     # Documentation assets
+│   └──  weather-pipeline-architecture.jpg
 │
-└── 📂 tests/                      # Integration tests
-    └── 📄 test_pipeline.py        # End-to-end tests
+└──  tests/                      # Integration tests
+    └──  test_pipeline.py        # End-to-end tests
 ```
 
 ### Key Files Explained

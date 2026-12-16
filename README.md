@@ -1015,6 +1015,4 @@ docker exec -it dbt_container dbt docs serve \
 
 ---
 
-*Developed with ❤️ for the Data Engineering community*
-
 *Last Updated: February 2, 2026*
